@@ -72,6 +72,8 @@ Q6 option A (3/7): 9 students, 30%; goes with Q5 A (89% same students)
 Q18 option A (60): 7 students, 23%; goes with Q20 A (50% same students)
 ```
 
+![Tag suggestions](docs/screenshots/suggest.png)
+
 The teacher tags those, re-runs, and gets the full report. The same list appears in the report under "Wrong answers worth tagging".
 
 ## Does the detector work?
