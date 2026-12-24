@@ -257,6 +257,7 @@ def analyze(results, key):
         "students": students,
         "groups": groups,
         "moves": groups[:3],
+        "suggestions": suggest_tags(results, key),
     }
 
 
@@ -320,3 +321,39 @@ def build_groups(students, key, deps):
 
 def analyze_text(csv_text, key):
     return analyze(parse_results(csv_text, key), key)
+
+
+# ---------- help with tagging ----------
+
+def suggest_tags(results, key, min_share=0.15, min_count=3, min_overlap=0.4):
+    """Find popular wrong options that are not tagged yet, and which of them
+    tend to be picked by the same students (likely one shared wrong idea).
+
+    This lets a teacher tag a new quiz from the class's own answers instead
+    of guessing: tag the top few, re-run, done.
+    """
+    n = len(results) or 1
+    cands = []
+    for q in key["questions"]:
+        tagged = q.get("distractors", {})
+        for opt, text in sorted(q["options"].items()):
+            if opt == q["answer"] or opt in tagged:
+                continue
+            who = {name for name, ans in results.items() if ans.get(q["id"]) == opt}
+            if len(who) >= min_count and len(who) / n >= min_share:
+                cands.append({"question": q["id"], "skill": q["skill"], "option": opt, "option_text": text,
+                              "question_text": q.get("text", ""), "count": len(who),
+                              "share": round(len(who) / n, 2), "_who": who})
+    for c in cands:
+        pairs = []
+        for d in cands:
+            if d is c or d["question"] == c["question"]:
+                continue
+            j = len(c["_who"] & d["_who"]) / len(c["_who"] | d["_who"])
+            if j >= min_overlap:
+                pairs.append({"question": d["question"], "option": d["option"], "overlap": round(j, 2)})
+        c["same_students_as"] = sorted(pairs, key=lambda p: -p["overlap"])
+    for c in cands:
+        del c["_who"]
+    cands.sort(key=lambda c: (-len(c["same_students_as"]), -c["count"], c["question"]))
+    return cands

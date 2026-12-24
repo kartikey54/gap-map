@@ -6,7 +6,7 @@ import unittest
 import urllib.request
 import urllib.error
 
-from gapmap import InputError, analyze, analyze_text, load_key, parse_results
+from gapmap import InputError, analyze, analyze_text, load_key, parse_results, suggest_tags
 from gapmap.__main__ import main as cli_main
 from gapmap.plans import PLANS
 from gapmap.report import render
@@ -166,6 +166,27 @@ class SyntheticTests(unittest.TestCase):
     def test_top_move_is_biggest_planted_idea(self):
         a = analyze_text(to_csv(make_class(KEY)[0], KEY), KEY)
         self.assertEqual(a["moves"][0]["id"], "mis:NEG_SUB")
+
+
+class SuggestTests(unittest.TestCase):
+    def untagged(self):
+        k = copy.deepcopy(KEY)
+        for q in k["questions"]:
+            q["distractors"] = {}
+        return k
+
+    def test_recovers_planted_ideas_from_an_untagged_key(self):
+        res, _ = make_class(KEY, n=30, seed=7)
+        found = suggest_tags(res, self.untagged())
+        by = {(c["question"], c["option"]): c for c in found}
+        self.assertIn(("Q5", "A"), by)  # adds tops and bottoms
+        self.assertIn(("Q1", "B"), by)  # minus a negative
+        self.assertIn("Q6", [p["question"] for p in by[("Q5", "A")]["same_students_as"]])
+        self.assertIn("Q3", [p["question"] for p in by[("Q1", "B")]["same_students_as"]])
+
+    def test_fully_tagged_key_needs_few_suggestions(self):
+        res, _ = make_class(KEY, n=30, seed=7)
+        self.assertLessEqual(len(suggest_tags(res, KEY)), 2)
 
 
 class OutputTests(unittest.TestCase):

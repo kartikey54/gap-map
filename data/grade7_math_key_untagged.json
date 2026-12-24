@@ -1,0 +1,333 @@
+{
+ "title": "Grade 7 Math check-in, untagged key",
+ "skills": {
+  "NEG": {
+   "name": "Negative numbers",
+   "prereqs": []
+  },
+  "FRAC": {
+   "name": "Fractions",
+   "prereqs": []
+  },
+  "RATIO": {
+   "name": "Ratios and percent",
+   "prereqs": [
+    "FRAC"
+   ]
+  },
+  "EQ": {
+   "name": "Equations",
+   "prereqs": [
+    "NEG"
+   ]
+  },
+  "AREA": {
+   "name": "Area and perimeter",
+   "prereqs": []
+  }
+ },
+ "misconceptions": {
+  "NEG_SUB": {
+   "skill": "NEG",
+   "name": "Reads minus a negative as plain minus"
+  },
+  "NEG_MUL": {
+   "skill": "NEG",
+   "name": "Thinks negative times negative is negative"
+  },
+  "FRAC_ADD": {
+   "skill": "FRAC",
+   "name": "Adds tops and bottoms of fractions"
+  },
+  "FRAC_DIV": {
+   "skill": "FRAC",
+   "name": "Divides fractions without flipping the divisor"
+  },
+  "PCT_BASE": {
+   "skill": "RATIO",
+   "name": "Uses the new value as the base for percent change"
+  },
+  "RATIO_ADD": {
+   "skill": "RATIO",
+   "name": "Scales ratios by adding instead of multiplying"
+  },
+  "EQ_ORDER": {
+   "skill": "EQ",
+   "name": "Undoes equation steps in the wrong order"
+  },
+  "EQ_BALANCE": {
+   "skill": "EQ",
+   "name": "Changes one side of an equation only"
+  },
+  "AREA_PERIM": {
+   "skill": "AREA",
+   "name": "Mixes up area and perimeter"
+  },
+  "AREA_TRI": {
+   "skill": "AREA",
+   "name": "Forgets the half in triangle area"
+  }
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "skill": "NEG",
+   "text": "5 - (-3) = ?",
+   "options": {
+    "A": "8",
+    "B": "2",
+    "C": "-8",
+    "D": "-2"
+   },
+   "answer": "A",
+   "distractors": {}
+  },
+  {
+   "id": "Q2",
+   "skill": "NEG",
+   "text": "(-4) x (-6) = ?",
+   "options": {
+    "A": "-24",
+    "B": "24",
+    "C": "-10",
+    "D": "10"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q3",
+   "skill": "NEG",
+   "text": "-7 - (-2) = ?",
+   "options": {
+    "A": "-9",
+    "B": "-5",
+    "C": "5",
+    "D": "9"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q4",
+   "skill": "NEG",
+   "text": "(-15) / (-3) = ?",
+   "options": {
+    "A": "-5",
+    "B": "5",
+    "C": "-45",
+    "D": "45"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q5",
+   "skill": "FRAC",
+   "text": "1/2 + 1/3 = ?",
+   "options": {
+    "A": "2/5",
+    "B": "5/6",
+    "C": "1/6",
+    "D": "2/6"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q6",
+   "skill": "FRAC",
+   "text": "2/3 + 1/4 = ?",
+   "options": {
+    "A": "3/7",
+    "B": "11/12",
+    "C": "3/12",
+    "D": "2/12"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q7",
+   "skill": "FRAC",
+   "text": "3/4 / 1/2 = ?",
+   "options": {
+    "A": "3/8",
+    "B": "3/2",
+    "C": "2/3",
+    "D": "4/6"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q8",
+   "skill": "FRAC",
+   "text": "2 / 1/3 = ?",
+   "options": {
+    "A": "2/3",
+    "B": "6",
+    "C": "1/6",
+    "D": "5"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q9",
+   "skill": "RATIO",
+   "text": "A price rises from 80 to 100. What is the percent increase?",
+   "options": {
+    "A": "20%",
+    "B": "25%",
+    "C": "80%",
+    "D": "125%"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q10",
+   "skill": "RATIO",
+   "text": "A recipe uses flour and milk in the ratio 2 : 3. With 6 cups of flour, how much milk?",
+   "options": {
+    "A": "7",
+    "B": "9",
+    "C": "4",
+    "D": "12"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q11",
+   "skill": "RATIO",
+   "text": "A price drops from 50 to 40. What is the percent decrease?",
+   "options": {
+    "A": "25%",
+    "B": "20%",
+    "C": "10%",
+    "D": "80%"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q12",
+   "skill": "RATIO",
+   "text": "A 3 by 5 rectangle is enlarged so the 3 becomes 9. How long is the new long side?",
+   "options": {
+    "A": "11",
+    "B": "15",
+    "C": "45",
+    "D": "13"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q13",
+   "skill": "EQ",
+   "text": "2x + 6 = 20. x = ?",
+   "options": {
+    "A": "7",
+    "B": "4",
+    "C": "10",
+    "D": "13"
+   },
+   "answer": "A",
+   "distractors": {}
+  },
+  {
+   "id": "Q14",
+   "skill": "EQ",
+   "text": "x - (-3) = 10. x = ?",
+   "options": {
+    "A": "7",
+    "B": "13",
+    "C": "-7",
+    "D": "30"
+   },
+   "answer": "A",
+   "distractors": {}
+  },
+  {
+   "id": "Q15",
+   "skill": "EQ",
+   "text": "4x - 5 = 3x + 2. x = ?",
+   "options": {
+    "A": "7",
+    "B": "-3",
+    "C": "1",
+    "D": "3/7"
+   },
+   "answer": "A",
+   "distractors": {}
+  },
+  {
+   "id": "Q16",
+   "skill": "EQ",
+   "text": "x/3 + 2 = 6. x = ?",
+   "options": {
+    "A": "16",
+    "B": "12",
+    "C": "24",
+    "D": "4"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q17",
+   "skill": "AREA",
+   "text": "Area of a 6 by 4 rectangle?",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "10",
+    "D": "48"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q18",
+   "skill": "AREA",
+   "text": "Area of a triangle with base 10 and height 6?",
+   "options": {
+    "A": "60",
+    "B": "30",
+    "C": "16",
+    "D": "32"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q19",
+   "skill": "AREA",
+   "text": "Perimeter of a 7 by 3 rectangle?",
+   "options": {
+    "A": "21",
+    "B": "20",
+    "C": "10",
+    "D": "42"
+   },
+   "answer": "B",
+   "distractors": {}
+  },
+  {
+   "id": "Q20",
+   "skill": "AREA",
+   "text": "Area of a triangle with base 8 and height 5?",
+   "options": {
+    "A": "40",
+    "B": "20",
+    "C": "13",
+    "D": "26"
+   },
+   "answer": "B",
+   "distractors": {}
+  }
+ ]
+}

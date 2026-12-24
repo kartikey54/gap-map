@@ -22,7 +22,7 @@ td.gap{background:var(--gapbg);color:var(--gap)}td.shaky{background:var(--shakyb
 .tag{display:block;font-size:11px;font-weight:600;margin-top:2px}
 .legend span{display:inline-block;margin-right:14px;font-size:13px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .bars .row{display:grid;grid-template-columns:300px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
-.bar{height:12px;background:#eceff4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.bars .row.sug{grid-template-columns:1fr 120px 230px}.bar{height:12px;background:#eceff4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .group h3{margin:0 0 4px;font-size:16px}.group ol{padding-left:18px;margin:8px 0}.group li{margin:3px 0}
 .who{color:var(--muted);font-size:13px}.checks{font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
@@ -94,6 +94,17 @@ def render(a, key):
         out.append('<div class="row"><span><b>%s</b> %s</span><div class="bar"><i style="width:%d%%"></i></div>'
                    '<span>%d sure, %d maybe</span></div>' % (e(m["id"]), e(m["name"]), round(100 * c / n), c, len(m["possible"])))
     out.append('</div>')
+
+    # Tagging help
+    if a.get("suggestions"):
+        out.append('<h2 id="suggest">Wrong answers worth tagging</h2><p class="sub">Popular wrong options with no idea attached yet. '
+                   'Options picked by the same students probably share one idea: tag them together and re-run.</p><div class="card bars">')
+        for c in a["suggestions"][:10]:
+            link = ", ".join("%s %s" % (p["question"], p["option"]) for p in c["same_students_as"])
+            out.append('<div class="row sug"><span><b>%s %s</b> "%s" on %s</span><div class="bar"><i style="width:%d%%"></i></div>'
+                       '<span>%d students%s</span></div>' % (e(c["question"]), e(c["option"]), e(c["option_text"]), e(c["question_text"]),
+                                                            round(100 * c["share"]), c["count"], (", with " + e(link)) if link else ""))
+        out.append('</div>')
 
     # Plans
     out.append('<h2 id="plans">Reteach plans (print and teach)</h2><div class="groups">')

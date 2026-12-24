@@ -28,6 +28,9 @@ def main(argv=None):
     ev = sub.add_parser("eval", help="score the detector on synthetic classes with known answers")
     ev.add_argument("--key", default=DEFAULT_KEY)
     ev.add_argument("--classes", type=int, default=50)
+    sg = sub.add_parser("suggest", help="suggest wrong options worth tagging, from a class's answers")
+    sg.add_argument("results")
+    sg.add_argument("--key", default=DEFAULT_KEY)
     w = sub.add_parser("serve", help="run the local web app")
     w.add_argument("--port", type=int, default=8765)
     a = p.parse_args(argv)
@@ -48,6 +51,18 @@ def main(argv=None):
                 planted += sum(len(v) for v in held.values())
             print("classes=%d planted=%d recall=%.2f precision=%.2f"
                   % (a.classes, planted, tp / planted, tp / max(1, tp + fp)))
+            return 0
+        if a.cmd == "suggest":
+            from .core import parse_results, suggest_tags
+            with open(a.results, encoding="utf-8") as fh:
+                res = parse_results(fh.read(), key)
+            found = suggest_tags(res, key)
+            if not found:
+                print("No untagged wrong option was picked by 15%+ of the class.")
+            for c in found:
+                link = ", ".join("%s %s (%.0f%% same students)" % (p["question"], p["option"], p["overlap"] * 100) for p in c["same_students_as"])
+                print("%s option %s (%s): %d students, %.0f%%%s" % (c["question"], c["option"], c["option_text"], c["count"],
+                      c["share"] * 100, ("; goes with " + link) if link else ""))
             return 0
         if a.cmd == "sample":
             text = to_csv(make_class(key, n=a.n, seed=a.seed)[0], key)

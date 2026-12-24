@@ -15,6 +15,8 @@ It is built for tutoring centres and schools that already run frequent quizzes b
 
 ![Gap Map report](docs/screenshots/report-top.png)
 
+A full sample report is in [`docs/sample-report.html`](docs/sample-report.html).
+
 ## Try it in one minute
 
 Needs Python 3.9 or newer. No packages to install.
@@ -30,7 +32,8 @@ Or from the command line:
 python3 -m gapmap sample --out class.csv      # a made-up class of 30
 python3 -m gapmap report class.csv --out report.html
 python3 -m gapmap eval                         # score the detector on 50 synthetic classes
-python3 -m unittest                            # 29 tests
+python3 -m gapmap suggest class.csv --key data/grade7_math_key_untagged.json   # tag a new quiz from its answers
+python3 -m unittest                            # 31 tests
 ```
 
 ## How it works
@@ -56,6 +59,20 @@ flowchart LR
   G --> J[JSON API]
   L[Plan library<br/>15-min reteach + checks] --> R
 ```
+
+## A new quiz with no tags yet
+
+Tagging wrong options is the real work, so Gap Map helps with it. Run a new quiz once with an untagged key and it lists the wrong options many students picked, and which of them were picked by the same students. Those usually share one wrong idea.
+
+On the sample class with every tag removed, it surfaces all four planted ideas, including the one that crosses from negative numbers into equations:
+
+```
+Q1 option B (2): 11 students, 37%; goes with Q14 B (46% same students), Q3 A (40% same students)
+Q6 option A (3/7): 9 students, 30%; goes with Q5 A (89% same students)
+Q18 option A (60): 7 students, 23%; goes with Q20 A (50% same students)
+```
+
+The teacher tags those, re-runs, and gets the full report. The same list appears in the report under "Wrong answers worth tagging".
 
 ## Does the detector work?
 
