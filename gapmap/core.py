@@ -57,44 +57,81 @@ def validate_key(key):
     return True
 
 
+NAME_COLUMNS = ("student", "name", "student name", "full name", "your name", "ho ten", "email address", "email")
+
+
+def _norm(text):
+    return " ".join(str(text).lower().replace("\u2212", "-").split())
+
+
+def _column_map(header, key):
+    """Match each question to a column by id ('Q3', 'Q3. ...') or by its full text."""
+    out = {}
+    normed = [_norm(h) for h in header]
+    for q in key["questions"]:
+        qid, qtext = q["id"].lower(), _norm(q.get("text", ""))
+        for i, h in enumerate(normed):
+            if h == qid or h.startswith(qid + ".") or h.startswith(qid + " ") or h.startswith(qid + ":") or (qtext and h == qtext):
+                out[q["id"]] = i
+                break
+    return out
+
+
+def _to_letter(value, q):
+    """Accept the option letter ('b'), or the option text a form tool exports ('5/6')."""
+    v = value.strip()
+    if not v:
+        return ""
+    if v.upper() in q["options"]:
+        return v.upper()
+    nv = _norm(v)
+    for letter, text in q["options"].items():
+        if _norm(text) == nv or nv.startswith(letter.lower() + ". ") and _norm(nv[3:]) == _norm(text):
+            return letter
+    return "?"  # an answer we cannot match counts as wrong, with no wrong idea attached
+
+
 def parse_results(text, key):
     """Read a results CSV.
 
-    Wide format (one row per student, a column per question id) is what most
-    form tools export. Long format (student,question,answer) also works.
+    Wide format (one row per student, a column per question) is what form
+    tools export. Columns can be named by question id (Q1) or by the full
+    question text, as Google Forms does, and cells can hold the letter or
+    the option text. Long format (student,question,answer) also works.
     Returns {student: {question_id: answer_letter_or_''}} in file order.
     """
-    text = text.lstrip("﻿")
+    text = text.lstrip("\ufeff")
     rows = list(csv.reader(io.StringIO(text)))
     rows = [r for r in rows if any(c.strip() for c in r)]
     if len(rows) < 2:
         raise InputError("results file has no student rows")
     header = [h.strip() for h in rows[0]]
-    qids = [q["id"] for q in key["questions"]]
-    lower = [h.lower() for h in header]
+    qmap = {q["id"]: q for q in key["questions"]}
+    lower = [_norm(h) for h in header]
     results = {}
     if lower[:3] == ["student", "question", "answer"]:
         for r in rows[1:]:
             if len(r) < 3:
                 raise InputError("row %r needs student,question,answer" % (r,))
-            name, qid, ans = r[0].strip(), r[1].strip(), r[2].strip().upper()
-            if qid not in qids:
+            name, qid = r[0].strip(), r[1].strip()
+            if qid not in qmap:
                 raise InputError("unknown question id %s" % qid)
-            results.setdefault(name, {})[qid] = ans
+            results.setdefault(name, {})[qid] = _to_letter(r[2], qmap[qid])
     else:
-        missing = [q for q in qids if q not in header]
+        cols = _column_map(header, key)
+        missing = [q for q in qmap if q not in cols]
         if missing:
             raise InputError("results file is missing question columns: %s" % ", ".join(missing))
-        idx = {q: header.index(q) for q in qids}
+        name_col = next((i for i, h in enumerate(lower) if h in NAME_COLUMNS), 0)
         for r in rows[1:]:
-            name = r[0].strip()
+            name = r[name_col].strip() if name_col < len(r) else ""
             if not name:
                 continue
             if name in results:
                 raise InputError("student %s appears twice" % name)
-            results[name] = {q: (r[i].strip().upper() if i < len(r) else "") for q, i in idx.items()}
-    for name, ans in results.items():
-        for q in qids:
+            results[name] = {qid: (_to_letter(r[i], qmap[qid]) if i < len(r) else "") for qid, i in cols.items()}
+    for ans in results.values():
+        for q in qmap:
             ans.setdefault(q, "")
     return results
 

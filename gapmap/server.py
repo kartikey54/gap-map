@@ -2,6 +2,7 @@
 
 GET  /              upload page
 GET  /sample.csv    a synthetic class to try
+GET  /sample-forms.csv  the same class as a Google Forms style export
 GET  /key.json      the sample answer key
 GET  /report?sample=1   report for the synthetic class
 POST /report        body = results CSV, returns the HTML report
@@ -14,7 +15,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .core import InputError, analyze_text, load_key
 from .report import CSS, render
-from .synth import make_class, to_csv
+from .synth import make_class, to_csv, to_forms_csv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY_PATH = os.path.join(HERE, "..", "data", "grade7_math_key.json")
@@ -34,9 +35,9 @@ button,.btn{font:inherit;border:0;border-radius:10px;padding:10px 18px;backgroun
 <p class="sub">Upload one quiz export. Get a per-skill gap map, the wrong ideas behind the errors, and three 15-minute reteach groups for this week.</p></div>
 <div class="drop"><p><input type="file" id="file" accept=".csv,text/csv"></p>
 <p><button id="go">Make my gap map</button> <a class="btn ghost" id="try" href="/report?sample=1">Try a sample class</a></p>
-<p class="who">CSV with a <b>student</b> column and one column per question (Q1, Q2, ...). <a href="/sample.csv">Sample CSV</a> . <a href="/key.json">Answer key format</a></p>
+<p class="who">A Google Forms quiz export works as is. So does any CSV with a <b>student</b> column and one column per question. <a href="/sample-forms.csv">Sample Forms export</a> . <a href="/sample.csv">Sample CSV</a> . <a href="/key.json">Answer key format</a></p>
 <div id="err"></div></div>
-<div class="steps"><div class="card"><b>1. Upload</b><p class="who">Any form or LMS export works. Nothing to install.</p></div>
+<div class="steps"><div class="card"><b>1. Upload</b><p class="who">Export the quiz from Google Forms or any tool. Nothing to install.</p></div>
 <div class="card"><b>2. Read the map</b><p class="who">Each wrong option is tagged with the idea that leads to it.</p></div>
 <div class="card"><b>3. Teach</b><p class="who">Print three short plans for this week's small groups.</p></div></div>
 <footer>Sample data is synthetic.</footer></main>
@@ -75,6 +76,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, HOME % CSS, "text/html")
         if url.path == "/sample.csv":
             return self._send(200, to_csv(make_class(key)[0], key), "text/csv")
+        if url.path == "/sample-forms.csv":
+            return self._send(200, to_forms_csv(make_class(key)[0], key), "text/csv")
         if url.path == "/key.json":
             with open(KEY_PATH, encoding="utf-8") as fh:
                 return self._send(200, fh.read(), "application/json")

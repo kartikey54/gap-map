@@ -10,7 +10,7 @@ from gapmap import InputError, analyze, analyze_text, load_key, parse_results
 from gapmap.__main__ import main as cli_main
 from gapmap.plans import PLANS
 from gapmap.report import render
-from gapmap.synth import make_class, to_csv
+from gapmap.synth import make_class, to_csv, to_forms_csv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = load_key(os.path.join(ROOT, "data", "grade7_math_key.json"))
@@ -52,6 +52,20 @@ class ParseTests(unittest.TestCase):
         wide += "Ana," + ",".join("a" for _ in KEY["questions"]) + "\n"
         long_ = "student,question,answer\n" + "".join("Ana,%s,A\n" % q["id"] for q in KEY["questions"])
         self.assertEqual(parse_results(wide, KEY), parse_results(long_, KEY))
+
+    def test_google_forms_export_matches_letter_csv(self):
+        res = make_class(KEY, n=12, seed=4)[0]
+        self.assertEqual(parse_results(to_forms_csv(res, KEY), KEY), parse_results(to_csv(res, KEY), KEY))
+
+    def test_unmatched_answer_text_is_wrong_without_idea(self):
+        import csv, io
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(["Name"] + [q["text"] for q in KEY["questions"]])
+        w.writerow(["Ana", "seven"] + [q["options"][q["answer"]] for q in KEY["questions"][1:]])
+        st = analyze(parse_results(buf.getvalue(), KEY), KEY)["students"][0]
+        self.assertEqual(st["total"], 19)
+        self.assertEqual(st["misconceptions"], {})
 
     def test_missing_column_is_a_clear_error(self):
         with self.assertRaises(InputError) as ctx:

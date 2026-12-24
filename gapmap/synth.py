@@ -51,3 +51,17 @@ def to_csv(results, key):
     for name, ans in results.items():
         w.writerow([name] + [ans[q] for q in qids])
     return buf.getvalue()
+
+
+def to_forms_csv(results, key):
+    """Same answers, laid out like a Google Forms quiz export: full question
+    text as headers and option text in the cells."""
+    qs = key["questions"]
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["Timestamp", "Score", "Name"] + [q["text"] for q in qs])
+    for i, (name, ans) in enumerate(results.items()):
+        right = sum(ans[q["id"]] == q["answer"] for q in qs)
+        w.writerow(["2026/12/15 09:%02d:00" % (i % 60), "%d / %d" % (right, len(qs)), name]
+                   + [q["options"].get(ans[q["id"]], "") for q in qs])
+    return buf.getvalue()

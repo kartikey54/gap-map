@@ -30,7 +30,7 @@ Or from the command line:
 python3 -m gapmap sample --out class.csv      # a made-up class of 30
 python3 -m gapmap report class.csv --out report.html
 python3 -m gapmap eval                         # score the detector on 50 synthetic classes
-python3 -m unittest                            # 27 tests
+python3 -m unittest                            # 29 tests
 ```
 
 ## How it works
@@ -68,9 +68,13 @@ We can only test this honestly on data where we know the truth, so the generator
 
 Run `python3 -m gapmap eval` to reproduce. With only two questions per idea, some misses are expected. Adding a third tagged question per idea is the simplest way to raise both numbers. These are simulation results, not classroom results.
 
+## How this differs
+
+Diagnostic question banks (Eedi's Diagnostic Questions is the best known) also tag wrong answers. They work on their own question bank, one student at a time, online. Gap Map works on the quizzes a centre already gives, in whatever tool it already uses, and its output is a teaching plan for the whole class: root-cause groups and printable 15-minute lessons.
+
 ## Bring your own quiz
 
-- **Results CSV.** A `student` column and one column per question id (`Q1`, `Q2`, ...), holding the letter picked. Blank means skipped. A long format (`student,question,answer`) also works.
+- **Results CSV.** A Google Forms quiz export works as is: Gap Map matches columns by question text and answers by option text. Any CSV with a `student` (or `Name`) column and one column per question id (`Q1`, `Q2`, ...) holding the letter also works, as does a long format (`student,question,answer`). Blank means skipped. See [`data/sample_google_forms.csv`](data/sample_google_forms.csv).
 - **Answer key JSON.** Skills with prerequisites, wrong ideas, and questions with the right letter and tagged wrong options. See [`data/grade7_math_key.json`](data/grade7_math_key.json).
 
 The web app also exposes `POST /api/analyze` (CSV body, JSON out) so a centre's own system can call it.
