@@ -128,7 +128,7 @@ tests/             unit, CLI and HTTP tests
 
 All student names and answers are synthetic, made by `gapmap/synth.py`. No real student data is used anywhere.
 
-Built with the Python 3 standard library only. Demo video voiceover uses the macOS `say` command; screenshots and the deck PDF were rendered with headless Chromium; the video was assembled with FFmpeg. The quiz items and reteach plans are original.
+Built with the Python 3 standard library only. The demo video voiceover is Kokoro-82M (an open voice model, Apache 2.0), run locally; screenshots and the deck PDF were rendered with headless Chromium; the video was assembled with FFmpeg. The quiz items and reteach plans are original.
 
 ## License
 
