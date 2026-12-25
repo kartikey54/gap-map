@@ -66,7 +66,7 @@ def render(a, key):
     for m in roots:
         into = ", ".join(skill_names[s] for s in m["spills_into"])
         out.append('<div class="root"><b>Root cause found.</b> %d wrong answers in %s came from one %s idea: '
-                   '"%s". Fix it first and both scores move.</div>'
+                   '"%s". Start there: it affects both skills.</div>'
                    % (m["spill_errors"], e(into.lower()), e(skill_names[m["skill"]].lower()), e(m["name"].lower())))
 
     # Heat map

@@ -11,7 +11,7 @@ Gap Map turns one quiz export into:
 - **three small-group moves** for this week, root causes first;
 - a **printable 15-minute reteach plan** for each group, with three check questions.
 
-It is built for tutoring centres and schools that already run frequent quizzes but have no time to read them closely.
+It is built for tutoring centres and schools that already run frequent quizzes and want more from them than a score.
 
 ![Gap Map report](docs/screenshots/report-top.png)
 
@@ -38,11 +38,11 @@ python3 -m unittest                            # 31 tests
 
 ## How it works
 
-Most quiz tools only store right or wrong. Gap Map keeps the letter the student chose. In the answer key, each tempting wrong option is tagged with the idea that leads to it. For example, on 1/2 + 1/3 the option 2/5 is tagged "adds tops and bottoms".
+A score only keeps right or wrong. Gap Map keeps the letter the student chose. In the answer key, each tempting wrong option is tagged with the idea that leads to it. For example, on 1/2 + 1/3 the option 2/5 is tagged "adds tops and bottoms".
 
 1. **Score each skill** for each student: mastered (75 percent or more), shaky, or gap (under 50 percent).
 2. **Find wrong ideas.** Two picks of options tied to the same idea mark it as confirmed. One pick marks it as possible.
-3. **Follow the prerequisites.** Skills list what they build on (equations need negative numbers). If a student holds ideas in two skills, the more upstream one wins, because fixing it unblocks the rest.
+3. **Follow the prerequisites.** Skills list what they build on (equations need negative numbers). If a student holds ideas in two skills, the more upstream one wins, because the other skills build on it.
 4. **Group and rank.** Each student joins one group. Groups rank by students helped times skills unblocked. The top three become this week's moves.
 5. **Attach a plan.** Each idea has a 15-minute plan: a hook that surfaces the wrong idea, a worked example, and a short practice step, plus three check questions.
 
@@ -64,7 +64,7 @@ flowchart LR
 
 Tagging wrong options is the real work, so Gap Map helps with it. Run a new quiz once with an untagged key and it lists the wrong options many students picked, and which of them were picked by the same students. Those usually share one wrong idea.
 
-On the sample class with every tag removed, it surfaces all four planted ideas, including the one that crosses from negative numbers into equations:
+On the sample class with every tag removed, all five planted wrong ideas appear in the list, including the one that crosses from negative numbers into equations. The top of the list:
 
 ```
 Q1 option B (2): 11 students, 37%; goes with Q14 B (46% same students), Q3 A (40% same students)
@@ -89,11 +89,11 @@ Run `python3 -m gapmap eval` to reproduce. With only two questions per idea, som
 
 ## How this differs
 
-Diagnostic question banks (Eedi's Diagnostic Questions is the best known) also tag wrong answers. They work on their own question bank, one student at a time, online. Gap Map works on the quizzes a centre already gives, in whatever tool it already uses, and its output is a teaching plan for the whole class: root-cause groups and printable 15-minute lessons.
+Diagnostic question banks (Eedi's Diagnostic Questions is the best known) also tag wrong answers. They work on their own question bank. Gap Map is built for the quizzes a centre already gives: it reads a CSV export and a tagged answer key, and returns root-cause groups and printable 15-minute lessons.
 
 ## Bring your own quiz
 
-- **Results CSV.** A Google Forms quiz export works as is: Gap Map matches columns by question text and answers by option text. Any CSV with a `student` (or `Name`) column and one column per question id (`Q1`, `Q2`, ...) holding the letter also works, as does a long format (`student,question,answer`). Blank means skipped. See [`data/sample_google_forms.csv`](data/sample_google_forms.csv).
+- **Results CSV.** The web app ships with the sample quiz's answer key; run your own quiz from the command line with `--key`. A Google Forms style quiz export is read directly: Gap Map matches columns by question text and answers by option text. Any CSV with a `student` (or `Name`) column and one column per question id (`Q1`, `Q2`, ...) holding the letter also works, as does a long format (`student,question,answer`). Blank means skipped. See [`data/sample_google_forms.csv`](data/sample_google_forms.csv).
 - **Answer key JSON.** Skills with prerequisites, wrong ideas, and questions with the right letter and tagged wrong options. See [`data/grade7_math_key.json`](data/grade7_math_key.json).
 
 The web app also exposes `POST /api/analyze` (CSV body, JSON out) so a centre's own system can call it.
@@ -106,9 +106,9 @@ The web app also exposes `POST /api/analyze` (CSV body, JSON out) so a centre's 
 
 ## Business model
 
-- **Free teacher plan:** one class, unlimited quizzes. This is how teachers find it.
+- **Free teacher plan:** one class, unlimited quizzes. This is how we plan to reach teachers.
 - **Centre plan:** a flat monthly fee per centre for all classes, shared answer keys and term trends.
-- **Content packs:** tagged answer keys for national curriculum tests, sold per subject and grade.
+- **Content packs:** tagged answer keys for national curriculum tests, planned to be sold per subject and grade.
 
 The pitch deck in the submission has pricing and the first-year plan.
 
